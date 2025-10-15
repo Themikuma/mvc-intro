@@ -8,16 +8,16 @@
 <p>
     <a asp-controller="Product" asp-action="Create">Create New</a>
 </p>
-<table class="table">
-    <thead>
+<table class="table table table-striped table-bordered align-middle">
+    <thead class="table-dark">
         <tr>
-            <th>
+            <th scope="col" class="text-center">
                 @Html.DisplayNameFor(m => m.Id)
             </th>
-            <th>
+            <th scope="col">
                 @Html.DisplayNameFor(m => m.Name)
             </th>
-            <th>
+            <th scope="col" class="text-end">
                 @Html.DisplayNameFor(m => m.Price)
             </th>
             <th></th>
@@ -27,19 +27,19 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td>
+                <td class="text-center">
                     @Html.DisplayFor(m => item.Id)
                 </td>
                 <td>
                     @Html.DisplayFor(m => item.Name)
                 </td>
-                <td>
+                <td class="text-end">
                     @Html.DisplayFor(m => item.Price)
                 </td>
-                <td>
-                    @Html.ActionLink("Details", "Details", new { id = item.Id })
-                    <form asp-action="Delete" asp-controller="Product" asp-route-id="@item.Id" method="post">
-                        <button type="submit" class="btn btn-link"> Delete</button>
+                <td class="text-nowrap">
+                    <a class="btn btn-sm btn-primary me-2" asp-controller="Product" asp-action="Details" asp-route-id="@item.Id">Details</a>
+                    <form asp-action="Delete" asp-controller="Product" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                     </form>
                 </td>
             </tr>
