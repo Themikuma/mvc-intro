@@ -12,13 +12,12 @@ namespace MVC.Intro.Controllers
         {
             _productService = productService;
         }
-        [HttpGet("")]
+
         public IActionResult Index()
         {
             return View(_productService.GetAllProducts());
         }
-
-        [HttpGet("{id}")]
+        [HttpGet("{id}")]//https://localhost:7206/Product/Details/52e9ba06-3b56-4f3d-973c-388efb0e4417
         public IActionResult Details(Guid id)
         {
             return View(_productService.GetProductById(id));

@@ -14,7 +14,7 @@ namespace MVC.Intro
             builder.Services.AddTransient<ProductService>();
             builder.Services.AddDbContext<AppDbContext>();
 
-            var app = builder.Build();            
+            var app = builder.Build();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -34,6 +34,11 @@ namespace MVC.Intro
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.MapControllerRoute(
+                name: "routing",
+                pattern: "{controller=Routing}/{*default}",
+                defaults: new { controller = "Routing", action = "Default" });
 
             app.Run();
         }
