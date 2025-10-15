@@ -61,6 +61,23 @@ namespace MVC.Intro.Services
             _context.SaveChanges();
         }
 
+        public Product EditProduct(Product editedProduct)
+        {
+            var productInDB = _context.Products.FirstOrDefault(p => p.Id == editedProduct.Id);
+            if (productInDB == null)
+            {
+                throw new ArgumentNullException("Product not found in the database");
+            }
+            if (!editedProduct.Name.StartsWith(ProductPrefix))
+            {
+                DecorateProductName(editedProduct);
+            }
+            productInDB.Name = editedProduct.Name;
+            productInDB.Price = editedProduct.Price;
+            _context.SaveChanges();
+            return editedProduct;
+        }
+
         private void DecorateProductName(Product product)
         {
             product.Name = ProductPrefix + product.Name;
