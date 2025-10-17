@@ -17,6 +17,7 @@ namespace MVC.Intro.Controllers
         {
             return View(_productService.GetAllProducts());
         }
+
         [HttpGet("{id}")]//https://localhost:7206/Product/Details/52e9ba06-3b56-4f3d-973c-388efb0e4417
         public IActionResult Details(Guid id)
         {
@@ -30,20 +31,20 @@ namespace MVC.Intro.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(Guid id)
-        {
-            _productService.DeleteProduct(id);
-            return RedirectToAction(nameof(Index));
-        }
-
-        [HttpPost]
-        public IActionResult CreateProduct(Product product)
+        public IActionResult Create(Product product)
         {
             if (!ModelState.IsValid)
             {
                 return View("Create", product);
             }
             _productService.AddProduct(product);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]        
+        public IActionResult Delete(Guid id)
+        {
+            _productService.DeleteProduct(id);
             return RedirectToAction(nameof(Index));
         }
     }

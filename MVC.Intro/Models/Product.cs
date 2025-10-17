@@ -15,7 +15,7 @@ namespace MVC.Intro.Models
         public required string Name { get; set; }
         [DisplayName("Цена")]
         [Required(ErrorMessage = "Задължително е продуктът да има цена")]
-        [Range(24.99,9999.99, ErrorMessage = "Цената трябва да е между 24.99 и 9999.99")]
+        [Range(24.99, 9999.99, ErrorMessage = "Цената трябва да е между 24.99 и 9999.99")]
         public decimal Price { get; set; }
     }
 }

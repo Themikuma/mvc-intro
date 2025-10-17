@@ -13,6 +13,7 @@ namespace MVC.Intro
             builder.Services.AddControllersWithViews();
             builder.Services.AddTransient<ProductService>();
             builder.Services.AddDbContext<AppDbContext>();
+            builder.Services.AddTransient<OrderService>();
 
             var app = builder.Build();
 

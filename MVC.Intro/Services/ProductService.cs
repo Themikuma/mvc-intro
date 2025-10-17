@@ -65,6 +65,5 @@ namespace MVC.Intro.Services
         {
             product.Name = ProductPrefix + product.Name;
         }
-
     }
 }
